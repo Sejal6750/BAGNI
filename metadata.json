@@ -1,0 +1,6 @@
+{
+  "name": "BAGNI — Coastal Living Experience",
+  "description": "Curated Mediterranean beach clubs, luxury sunbeds by the sea, coastal dining, and slow seaside living.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,784 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BAGNI — Destinations &amp; Interactive Filter | Coastal Living Experience</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Tailwind CSS & BAGNI Design System Tokens -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d0f78b96a354cdc2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sand': '#DFBFA0',
+        'terracotta': '#7A3E26',
+        'cobalt-blue': '#0C45B0',
+        'supporting-cream': '#F5EBDD',
+        'deep-brown': '#3D261B',
+        'white': '#FFFFFF',
+        'light-primary': '#0C45B0',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#7A3E26',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#DFBFA0',
+        'light-surface-container': '#F5EBDD',
+        'light-on-surface': '#3D261B',
+        'light-on-surface-variant': '#7A3E26',
+        'light-outline': '#7A3E26',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Playfair"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Alata"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '500' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '500' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '1.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+
+  <!-- Editorial Typography: Playfair, Alata & Spline Sans Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Playfair:ital,opsz,wght@0,5..1200,400..600;1,5..1200,400..500&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+
+  <style>
+    :root {
+      --bagni-sand: #DFBFA0;
+      --bagni-terracotta: #7A3E26;
+      --bagni-cobalt: #0C45B0;
+      --bagni-cream: #F5EBDD;
+      --bagni-brown: #3D261B;
+      --bagni-white: #FFFFFF;
+    }
+
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bagni-sand);
+      color: var(--bagni-brown);
+      font-family: "Alata", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Editorial Navbar */
+    .navbar-bagni {
+      background-color: var(--bagni-sand);
+      border-bottom: 1px solid var(--bagni-terracotta);
+      padding-top: 1.125rem;
+      padding-bottom: 1.125rem;
+    }
+
+    .navbar-bagni .navbar-collapse {
+      visibility: visible !important;
+    }
+
+    .navbar-bagni .navbar-brand {
+      font-family: "Playfair", serif;
+      font-weight: 500;
+      font-size: 1.75rem;
+      letter-spacing: 0.14em;
+      color: var(--bagni-terracotta);
+    }
+
+    .navbar-bagni .nav-link {
+      font-family: "Alata", sans-serif;
+      font-size: 0.875rem;
+      letter-spacing: 0.04em;
+      color: var(--bagni-brown);
+      padding: 0.5rem 1rem;
+      transition: color 200ms ease-out;
+    }
+
+    .navbar-bagni .nav-link:hover,
+    .navbar-bagni .nav-link:focus-visible,
+    .navbar-bagni .nav-link.active {
+      color: var(--bagni-cobalt);
+    }
+
+    .navbar-bagni .navbar-toggler {
+      border: 1px solid var(--bagni-terracotta);
+      border-radius: 2px;
+      padding: 0.4rem 0.65rem;
+      color: var(--bagni-terracotta);
+    }
+
+    /* Cobalt Blue Primary CTA */
+    .btn-bagni-primary {
+      background-color: var(--bagni-cobalt);
+      color: var(--bagni-white);
+      border: 1px solid var(--bagni-cobalt);
+      border-radius: 2px;
+      font-family: "Alata", sans-serif;
+      font-size: 0.875rem;
+      letter-spacing: 0.04em;
+      padding: 0.85rem 1.75rem;
+      transition: background-color 200ms ease-out, border-color 200ms ease-out, transform 200ms ease-out;
+    }
+
+    .btn-bagni-primary:hover,
+    .btn-bagni-primary:focus-visible {
+      background-color: var(--bagni-brown);
+      border-color: var(--bagni-brown);
+      color: var(--bagni-white);
+      transform: translateY(-1px);
+    }
+
+    .btn-bagni-nav {
+      background-color: var(--bagni-cobalt);
+      color: var(--bagni-white);
+      border: 1px solid var(--bagni-cobalt);
+      border-radius: 2px;
+      font-family: "Alata", sans-serif;
+      font-size: 0.875rem;
+      letter-spacing: 0.04em;
+      padding: 0.6rem 1.25rem;
+      transition: background-color 200ms ease-out, border-color 200ms ease-out;
+    }
+
+    .btn-bagni-nav:hover,
+    .btn-bagni-nav:focus-visible {
+      background-color: var(--bagni-brown);
+      border-color: var(--bagni-brown);
+      color: var(--bagni-white);
+    }
+
+    /* Filter Bar Pills */
+    .filter-pill {
+      background-color: var(--bagni-cream);
+      color: var(--bagni-brown);
+      border: 1px solid var(--bagni-terracotta);
+      border-radius: 2px;
+      font-family: "Alata", sans-serif;
+      font-size: 0.875rem;
+      letter-spacing: 0.03em;
+      padding: 0.5rem 1.1rem;
+      cursor: pointer;
+      transition: background-color 200ms ease-out, color 200ms ease-out, border-color 200ms ease-out;
+    }
+
+    .filter-pill:hover,
+    .filter-pill:focus-visible {
+      background-color: var(--bagni-terracotta);
+      color: var(--bagni-white);
+    }
+
+    .filter-pill.is-active {
+      background-color: var(--bagni-cobalt);
+      border-color: var(--bagni-cobalt);
+      color: var(--bagni-white);
+    }
+
+    .filter-select {
+      background-color: var(--bagni-cream);
+      border: 1px solid var(--bagni-terracotta);
+      border-radius: 2px;
+      color: var(--bagni-brown);
+      font-family: "Alata", sans-serif;
+      font-size: 0.875rem;
+      padding: 0.5rem 2.25rem 0.5rem 0.9rem;
+    }
+
+    /* Editorial Section Spacing & Hairlines */
+    .section-divider {
+      border-top: 1px solid var(--bagni-terracotta);
+    }
+
+    .editorial-eyebrow {
+      font-family: "Spline Sans Mono", monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bagni-terracotta);
+    }
+
+    .editorial-heading {
+      font-family: "Playfair", serif;
+      color: var(--bagni-terracotta);
+      font-weight: 500;
+    }
+
+    /* TASK 1: Reusable Bootstrap 5 Card Component */
+    .bagni-card {
+      background-color: var(--bagni-cream);
+      border: 1px solid var(--bagni-terracotta);
+      border-radius: 2px;
+      overflow: hidden;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 350ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bagni-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(61, 38, 27, 0.1);
+    }
+
+    .bagni-card-media {
+      overflow: hidden;
+      border-bottom: 1px solid var(--bagni-terracotta);
+      background-color: var(--bagni-sand);
+    }
+
+    .bagni-card .card-img-top {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 0;
+      transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bagni-card:hover .card-img-top {
+      transform: scale(1.04);
+    }
+
+    .bagni-card .card-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+    }
+
+    .bagni-card .card-title {
+      font-family: "Playfair", serif;
+      font-size: 1.375rem;
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--bagni-terracotta);
+      margin-bottom: 0.625rem;
+    }
+
+    .bagni-card .card-text {
+      font-family: "Alata", sans-serif;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--bagni-brown);
+      margin-bottom: 1.25rem;
+      flex: 1 1 auto;
+    }
+
+    .bagni-card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: "Alata", sans-serif;
+      font-size: 0.875rem;
+      color: var(--bagni-cobalt);
+      text-decoration: none;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(122, 62, 38, 0.25);
+      transition: color 200ms ease-out;
+    }
+
+    .bagni-card-link:hover,
+    .bagni-card-link:focus-visible {
+      color: var(--bagni-brown);
+    }
+
+    /* Modal Styling */
+    .modal-bagni .modal-content {
+      background-color: var(--bagni-cream);
+      border: 1px solid var(--bagni-terracotta);
+      border-radius: 2px;
+      color: var(--bagni-brown);
+    }
+
+    .modal-bagni .modal-header {
+      border-bottom: 1px solid var(--bagni-terracotta);
+    }
+
+    .modal-bagni .form-control,
+    .modal-bagni .form-select {
+      background-color: var(--bagni-white);
+      border: 1px solid var(--bagni-terracotta);
+      border-radius: 2px;
+      color: var(--bagni-brown);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bagni-card,
+      .bagni-card .card-img-top,
+      .btn-bagni-primary,
+      .filter-pill {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-sand text-deep-brown min-h-screen flex flex-col">
+
+  <!-- 1. NAVIGATION BAR (Shared App Shell) -->
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-bagni" aria-label="Primary Navigation">
+      <div class="container">
+        <a class="navbar-brand" href="../bagni-coastal-living/BagniCoastalLiving.html" data-design-text-token="headline-md">BAGNI</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#bagniNavbar" aria-controls="bagniNavbar" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="bagniNavbar">
+          <ul class="navbar-nav mx-auto mb-3 mb-lg-0 gap-lg-3">
+            <li class="nav-item">
+              <a class="nav-link" href="../bagni-coastal-living/BagniCoastalLiving.html#home" data-design-text-token="label-lg">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="#destinations-directory" data-design-text-token="label-lg">Destinations</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../bagni-coastal-living/BagniCoastalLiving.html#experiences" data-design-text-token="label-lg">Experiences</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../bagni-coastal-living/BagniCoastalLiving.html#about" data-design-text-token="label-lg">About</a>
+            </li>
+          </ul>
+
+          <div class="d-flex">
+            <button type="button" class="btn btn-bagni-nav" data-bs-toggle="modal" data-bs-target="#bookingModal" data-component-id="button-primary" data-component-type="button" data-component-variant="primary">
+              <span data-design-text-token="label-lg">Book a Sunbed</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- 2. EDITORIAL DIRECTORY HEADER & INTERACTIVE FILTER BAR -->
+    <section id="destinations-directory" class="py-5">
+      <div class="container pt-3 pb-2">
+        <div class="row align-items-end g-4 mb-5">
+          <div class="col-12 col-lg-7">
+            <p class="editorial-eyebrow mb-2" data-design-text-token="label-sm">
+              Coastal Living Collection 2026
+            </p>
+            <h1 class="editorial-heading text-display-xl-mobile md:text-display-xl mb-0 text-balance" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-xl">
+              Find Your Perfect Coastline
+            </h1>
+          </div>
+          <div class="col-12 col-lg-5">
+            <p class="mb-0 text-deep-brown text-body-lg text-pretty" data-design-text-token="body-lg">
+              Filter our Mediterranean beach clubs by shore or signature seaside ritual to plan your afternoon by the tide.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Filter Controls -->
+        <div class="py-4 section-divider border-b border-terracotta">
+          <div class="row align-items-center justify-content-between g-3">
+            <div class="col-12 col-lg-7">
+              <div class="d-flex flex-wrap align-items-center gap-2" role="group" aria-label="Filter destinations by region">
+                <button type="button" class="filter-pill is-active" data-region="all" data-design-text-token="label-lg">All Coastlines</button>
+                <button type="button" class="filter-pill" data-region="italy" data-design-text-token="label-lg">Italy</button>
+                <button type="button" class="filter-pill" data-region="greece" data-design-text-token="label-lg">Greece</button>
+                <button type="button" class="filter-pill" data-region="spain" data-design-text-token="label-lg">Spain</button>
+              </div>
+            </div>
+
+            <div class="col-12 col-lg-5 d-flex flex-wrap align-items-center justify-content-lg-end gap-3">
+              <label for="experienceFilter" class="editorial-eyebrow mb-0" data-design-text-token="label-sm">Ritual</label>
+              <select id="experienceFilter" class="filter-select" aria-label="Filter destinations by experience">
+                <option value="all">All Experiences</option>
+                <option value="coves">Private Coves</option>
+                <option value="sunbeds">Luxury Sunbeds</option>
+                <option value="dining">Coastal Dining</option>
+              </select>
+              <span id="resultsCount" class="editorial-eyebrow tabular-nums" data-design-text-token="label-sm">8 Coastlines</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. RESPONSIVE BOOTSTRAP 5 DESTINATIONS GRID (Desktop 4/row, Tablet 2/row, Mobile 1/row) -->
+    <section class="pb-5">
+      <div class="container pb-4">
+        <div id="destinationsGrid" class="row g-4">
+
+          <!-- 1. Amalfi Coast -->
+          <div class="col-12 col-md-6 col-lg-3 destination-item" data-region="italy" data-experience="coves">
+            <article class="card bagni-card" data-component-id="card-action" data-component-type="card" data-component-variant="action">
+              <div class="bagni-card-media">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrARvtwUQfvlUd2JNLHSgYsUpAqnsjII88xjAuCSXEKK24ox16BMEm4cXvVMAfYlseSPPqUhaooZAKBxOPE1DuHA5GD6GT6hzIbVxqkSl89L5tJ4eLYLTfehO4QFcm_2ZwIj2dZo1aAfr5ecZGyquGGcj0Lr_bCcpqS-xXe-FRzp9bMBWI7eCNyzL2zNnBSuALB_OACI6BstqRJ2vp6QOPelT_klCg5HvvnATK7313Z5a8ZR9BY" class="card-img-top" alt="Amalfi Coast cliffside beach club with terracotta stone terraces and cobalt sea" data-stitch-original-src="476800e49a57b609===../../images/dest_amalfi.jpg">
+              </div>
+              <div class="card-body">
+                <span class="editorial-eyebrow mb-1" data-design-text-token="label-sm">Italy · Private Coves</span>
+                <h2 class="card-title" data-design-text-token="title-lg">Amalfi Coast</h2>
+                <p class="card-text text-balance" data-design-text-token="body-md">
+                  Terracotta cliffside terraces and private stone steps descending straight into deep cobalt coves.
+                </p>
+                <a href="#bookingModal" data-bs-toggle="modal" data-bs-target="#bookingModal" class="bagni-card-link" onclick="selectDestination(&#39;Amalfi Coast&#39;)">
+                  <span data-design-text-token="label-lg">Reserve Sunbed</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">east</span>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- 2. Capri -->
+          <div class="col-12 col-md-6 col-lg-3 destination-item" data-region="italy" data-experience="sunbeds">
+            <article class="card bagni-card" data-component-id="card-action" data-component-type="card" data-component-variant="action">
+              <div class="bagni-card-media">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCi87LecEZQJJMAexK5xUkJC17uJSE5cm9K4e0Z-bNvnyGCEXVV0FMUYeuOQnBUMyYBx5GyuIJ06MqZbEcMTXg7Ks5sNathrpYLNecjCXTb0DtBZpyxAkH8S6BLsqnVezKY2qvEkrTTn2LHhpmJKtGJ5GTHYRQiGyjyiRXlJjzd8uCDk34y7bDVSHjPgag3I4r2F4Ibt-_etWMCfvPkptXqxFVTDTHsXgCPl_8BEF_gVZTO6Q" class="card-img-top" alt="Capri seaside wooden deck with striped blue and white umbrellas over crystal water" data-stitch-original-src="a8095867d81debf1===../../images/dest_capri.jpg">
+              </div>
+              <div class="card-body">
+                <span class="editorial-eyebrow mb-1" data-design-text-token="label-sm">Italy · Luxury Sunbeds</span>
+                <h2 class="card-title" data-design-text-token="title-lg">Capri</h2>
+                <p class="card-text text-balance" data-design-text-token="body-md">
+                  Sun-warmed timber decks, striped parasols, and crystalline waters framed by ancient limestone stacks.
+                </p>
+                <a href="#bookingModal" data-bs-toggle="modal" data-bs-target="#bookingModal" class="bagni-card-link" onclick="selectDestination(&#39;Capri&#39;)">
+                  <span data-design-text-token="label-lg">Reserve Sunbed</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">east</span>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- 3. Taormina -->
+          <div class="col-12 col-md-6 col-lg-3 destination-item" data-region="italy" data-experience="dining">
+            <article class="card bagni-card" data-component-id="card-action" data-component-type="card" data-component-variant="action">
+              <div class="bagni-card-media">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBH-quDH1DIU3k8s5OhJypeb1H28_nqFv7PYh-0TyAl6pk56LB_tVwlQcdYI29HIsI_fRVh-4y-TyWQnjkw0_uaLfrT33PTdCyjvjwBotXizTZFpwU0YcAQXPT7Y3YAgAtcKDXT1x0-WSV68uMeFlnzvJoFWq4raYtv8gPOKvX8om0QW5TICmYKjW1WOxJA0gNwCMWzSCRuF53dlxz_pnIdp5fDNI7-jEaOrbDKEHJrz4yRX0U8tg" class="card-img-top" alt="Taormina sandy bay with terracotta hillside villas and calm Mediterranean water" data-stitch-original-src="77804b3ddb14d7b0===../../images/dest_taormina.jpg">
+              </div>
+              <div class="card-body">
+                <span class="editorial-eyebrow mb-1" data-design-text-token="label-sm">Italy · Coastal Dining</span>
+                <h2 class="card-title" data-design-text-token="title-lg">Taormina</h2>
+                <p class="card-text text-balance" data-design-text-token="body-md">
+                  Golden crescent bays sheltered by terracotta hillside villas and serene late-afternoon Ionian tides.
+                </p>
+                <a href="#bookingModal" data-bs-toggle="modal" data-bs-target="#bookingModal" class="bagni-card-link" onclick="selectDestination(&#39;Taormina&#39;)">
+                  <span data-design-text-token="label-lg">Reserve Sunbed</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">east</span>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- 4. Paros -->
+          <div class="col-12 col-md-6 col-lg-3 destination-item" data-region="greece" data-experience="coves">
+            <article class="card bagni-card" data-component-id="card-action" data-component-type="card" data-component-variant="action">
+              <div class="bagni-card-media">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDMtrCwARVtVNUQ5W7mS4eE-RJje9kmcParS_UV1A1qFbg08nY7_kLatErfSPoj9cdU9Szv9aYAQlEUT_SNJpUoVP8fcEGSjRJUR_x6BR12rYCT-HzIPCBGqbCvs80w8e-C2ZAEwpdLT0wPU1Hax9A-hhBfYmak7rp3BN1_VdIi7nWmCY7C_cLGCHP5PqVUv0cYRkTiovN9d_O1mhpgdwNqoHj7tCeUBeATdrzcMrSgGK9Zbw" class="card-img-top" alt="Paros sunlit Aegean sandy beach with natural stone and woven parasols" data-stitch-original-src="a400b0123ccd39c6===../../images/dest_paros.jpg">
+              </div>
+              <div class="card-body">
+                <span class="editorial-eyebrow mb-1" data-design-text-token="label-sm">Greece · Private Coves</span>
+                <h2 class="card-title" data-design-text-token="title-lg">Paros</h2>
+                <p class="card-text text-balance" data-design-text-token="body-md">
+                  Quiet Aegean shores of fine warm sand, woven shade, and salt-kissed breezes from dawn to dusk.
+                </p>
+                <a href="#bookingModal" data-bs-toggle="modal" data-bs-target="#bookingModal" class="bagni-card-link" onclick="selectDestination(&#39;Paros&#39;)">
+                  <span data-design-text-token="label-lg">Reserve Sunbed</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">east</span>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- 5. Portofino -->
+          <div class="col-12 col-md-6 col-lg-3 destination-item" data-region="italy" data-experience="dining">
+            <article class="card bagni-card" data-component-id="card-action" data-component-type="card" data-component-variant="action">
+              <div class="bagni-card-media">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDMa7MCYdlTK3N3cGBEKw4r9pWed8SkS8zaUeDYZxZ_WzoYOuhaC8IOnnS0lWb0lccfX56G5UL0gpA_ax-9ljDtzkV9gYetU4tu6e22DFbRMRLvJ9fEVr5VrUvPA5SZi-h5QXTRQ6vDbtb7pIFgAMfPCyIj1IX8da8isiiDd945pdkgA28BGThOCu9P9pmTCb1z8yBXFYFdArOBUJxnXnLb9AXDIe-SiwzQ8YzFNSkXekQarhxWsEQL" class="card-img-top" alt="Portofino harbor cove with terracotta pastel facades and wooden sun deck" data-stitch-original-src="d6e715b08c304cff===../../images/dest_portofino.jpg">
+              </div>
+              <div class="card-body">
+                <span class="editorial-eyebrow mb-1" data-design-text-token="label-sm">Italy · Coastal Dining</span>
+                <h2 class="card-title" data-design-text-token="title-lg">Portofino</h2>
+                <p class="card-text text-balance" data-design-text-token="body-md">
+                  Ligurian pine-shaded decks and harbor-side lunches framed by pastel terracotta facades.
+                </p>
+                <a href="#bookingModal" data-bs-toggle="modal" data-bs-target="#bookingModal" class="bagni-card-link" onclick="selectDestination(&#39;Portofino&#39;)">
+                  <span data-design-text-token="label-lg">Reserve Sunbed</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">east</span>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- 6. Costa Smeralda -->
+          <div class="col-12 col-md-6 col-lg-3 destination-item" data-region="italy" data-experience="sunbeds">
+            <article class="card bagni-card" data-component-id="card-action" data-component-type="card" data-component-variant="action">
+              <div class="bagni-card-media">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA-rbicIgwCYV5BT7JD4Cl2GPzd11f6mD9I7h962jc2KYEcURoREpKw22aLnhvb0K8jKqcZSH0ShilIpqTQjBgTU63hkeiVIzlN_45aVTKlU9XcyT7lhpAYtE5Z4CRJm9fSmsK7E3vROjaKnZqAuUj0qZeCbewkfV47FbZBvbvCQmjr2Vj5f04a4kpwVRybDKnzsZaX8mrOei3NLjtJ7IlauaQ4Kgp_0sStnUFppAVASlsrNIw0kg" class="card-img-top" alt="Costa Smeralda Sardinia sandy beach with granite boulders and cream linen sunbeds" data-stitch-original-src="fb31da44f5c44df3===../../images/dest_sardinia.jpg">
+              </div>
+              <div class="card-body">
+                <span class="editorial-eyebrow mb-1" data-design-text-token="label-sm">Italy · Luxury Sunbeds</span>
+                <h2 class="card-title" data-design-text-token="title-lg">Costa Smeralda</h2>
+                <p class="card-text text-balance" data-design-text-token="body-md">
+                  Sculpted granite coves and wide cream-linen loungers set along Sardinia&#39;s luminous northern shore.
+                </p>
+                <a href="#bookingModal" data-bs-toggle="modal" data-bs-target="#bookingModal" class="bagni-card-link" onclick="selectDestination(&#39;Costa Smeralda&#39;)">
+                  <span data-design-text-token="label-lg">Reserve Sunbed</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">east</span>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- 7. Cala Deià -->
+          <div class="col-12 col-md-6 col-lg-3 destination-item" data-region="spain" data-experience="coves">
+            <article class="card bagni-card" data-component-id="card-action" data-component-type="card" data-component-variant="action">
+              <div class="bagni-card-media">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDBBIEgy18RpjJixnvi2wRK0Guz_Xzmlr-oY7qvv17JQKgyqXwvP0tOoXZL3cIAiy__s0iaVeO2HDnhB5eS39bZL0YkKkHrEqmyny9RbYVBH2Lr9Lx8iTThXgSdHuo2_NnexBXgxJdpsX9kiQaI9VrZ_peHhjY4QFzAay_Wpy4tKuSvWzeXarBss5vRsEBKdyLkzKri5PBXPh97pmQ6Q8eM18kspqJ_W2CBjnRGQKN2bK56ZPZ2dQ" class="card-img-top" alt="Cala Deia Mallorca rocky cove with terracotta stone steps and woven parasols" data-stitch-original-src="4ccae00f6999c4bc===../../images/dest_mallorca.jpg">
+              </div>
+              <div class="card-body">
+                <span class="editorial-eyebrow mb-1" data-design-text-token="label-sm">Spain · Private Coves</span>
+                <h2 class="card-title" data-design-text-token="title-lg">Cala Deià</h2>
+                <p class="card-text text-balance" data-design-text-token="body-md">
+                  Mallorcan stone steps, Tramuntana pine shade, and calm cobalt inlets tucked beneath rugged cliffs.
+                </p>
+                <a href="#bookingModal" data-bs-toggle="modal" data-bs-target="#bookingModal" class="bagni-card-link" onclick="selectDestination(&#39;Cala Deià&#39;)">
+                  <span data-design-text-token="label-lg">Reserve Sunbed</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">east</span>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- 8. Panarea -->
+          <div class="col-12 col-md-6 col-lg-3 destination-item" data-region="italy" data-experience="dining">
+            <article class="card bagni-card" data-component-id="card-action" data-component-type="card" data-component-variant="action">
+              <div class="bagni-card-media">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAsLPgYJE-v4sYVESEz-dRik6BkDiru_jC8TRDrEOGtZB10NwyUFx5jshG8cgmN_PzVYPK0qPWkgKUToRRxfCLFx06_7bxQn2DjbPaL3bel4yeCwucCPD9hm0KtLzhBERyXWk9ZWs2QDZPybJD5LB51LZPzx677H-o5KwUFtytwfrwZowDMnsY1eNI2Lrk5w4BsvdmKGUPBCQ6HuXEUVlMQFBcDegd3iW3RjkNyUZ33j4pwV8MW" class="card-img-top" alt="Panarea Aeolian Islands whitewashed terrace overlooking volcanic coast and deep cobalt sea" data-stitch-original-src="cefddebe71ed71e0===../../images/dest_panarea.jpg">
+              </div>
+              <div class="card-body">
+                <span class="editorial-eyebrow mb-1" data-design-text-token="label-sm">Italy · Coastal Dining</span>
+                <h2 class="card-title" data-design-text-token="title-lg">Panarea</h2>
+                <p class="card-text text-balance" data-design-text-token="body-md">
+                  Aeolian island terraces where aperitivo hour lingers over volcanic horizons and warm sea air.
+                </p>
+                <a href="#bookingModal" data-bs-toggle="modal" data-bs-target="#bookingModal" class="bagni-card-link" onclick="selectDestination(&#39;Panarea&#39;)">
+                  <span data-design-text-token="label-lg">Reserve Sunbed</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">east</span>
+                </a>
+              </div>
+            </article>
+          </div>
+
+        </div>
+
+        <!-- Empty Filter State -->
+        <div id="emptyFilterState" class="d-none text-center py-5 my-4" style="background-color: #F5EBDD; border: 1px solid #7A3E26; border-radius: 2px;">
+          <p class="editorial-eyebrow mb-2" data-design-text-token="label-sm">No Matching Shores</p>
+          <h3 class="editorial-heading text-headline-md mb-3" data-design-text-token="headline-md">No coastlines match this pairing</h3>
+          <button type="button" id="resetFiltersBtn" class="btn btn-bagni-primary">
+            <span data-design-text-token="label-lg">Show All Coastlines</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 4. FOOTER (Shared App Shell) -->
+  <footer class="section-divider py-5">
+    <div class="container py-3">
+      <div class="row align-items-start g-4">
+        <div class="col-12 col-lg-5">
+          <a href="../bagni-coastal-living/BagniCoastalLiving.html" class="text-decoration-none">
+            <span class="editorial-heading text-headline-md tracking-widest d-inline-block mb-2" data-design-text-token="headline-md">BAGNI</span>
+          </a>
+          <p class="mb-0 text-deep-brown max-w-prose text-body-md" data-design-text-token="body-md">
+            Curated beach clubs, sunbeds by the sea, and slow Mediterranean coastal living.
+          </p>
+        </div>
+
+        <div class="col-12 col-lg-4 offset-lg-3">
+          <p class="editorial-eyebrow mb-3" data-design-text-token="label-sm">Navigation</p>
+          <ul class="list-unstyled d-flex flex-wrap gap-4 mb-0">
+            <li><a href="../bagni-coastal-living/BagniCoastalLiving.html#home" class="text-decoration-none text-deep-brown hover:text-cobalt-blue text-label-lg" data-design-text-token="label-lg">Home</a></li>
+            <li><a href="#destinations-directory" class="text-decoration-none text-deep-brown hover:text-cobalt-blue text-label-lg" data-design-text-token="label-lg">Destinations</a></li>
+            <li><a href="../bagni-coastal-living/BagniCoastalLiving.html#experiences" class="text-decoration-none text-deep-brown hover:text-cobalt-blue text-label-lg" data-design-text-token="label-lg">Experiences</a></li>
+            <li><a href="../bagni-coastal-living/BagniCoastalLiving.html#about" class="text-decoration-none text-deep-brown hover:text-cobalt-blue text-label-lg" data-design-text-token="label-lg">About</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="row mt-5 pt-4 section-divider">
+        <div class="col-12 d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <span class="editorial-eyebrow" data-design-text-token="label-sm">© 2026 BAGNI Coastal Living</span>
+          <span class="editorial-eyebrow" data-design-text-token="label-sm">Cognifyz Technologies — Level 2 Task 1</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Sunbed Reservation Modal -->
+  <div class="modal fade modal-bagni" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title editorial-heading fs-3" id="bookingModalLabel">Reserve a Sunbed</h3>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="bagniBookingForm" onsubmit="event.preventDefault(); document.getElementById(&#39;bookingConfirm&#39;).classList.remove(&#39;d-none&#39;);">
+            <div class="mb-3">
+              <label for="coastlineSelect" class="form-label editorial-eyebrow">Coastline</label>
+              <select class="form-select" id="coastlineSelect" required>
+                <option value="Amalfi Coast">Amalfi Coast — Italy</option>
+                <option value="Capri">Capri — Italy</option>
+                <option value="Taormina">Taormina — Italy</option>
+                <option value="Paros">Paros — Greece</option>
+                <option value="Portofino">Portofino — Italy</option>
+                <option value="Costa Smeralda">Costa Smeralda — Italy</option>
+                <option value="Cala Deià">Cala Deià — Spain</option>
+                <option value="Panarea">Panarea — Italy</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="bookingDate" class="form-label editorial-eyebrow">Arrival Date</label>
+              <input type="date" class="form-control" id="bookingDate" value="2026-07-18" required>
+            </div>
+            <div class="mb-4">
+              <label for="guestEmail" class="form-label editorial-eyebrow">Guest Email</label>
+              <input type="email" class="form-control" id="guestEmail" placeholder="name@example.com" required>
+            </div>
+            <button type="submit" class="btn btn-bagni-primary w-100">Confirm Sunbed Request</button>
+          </form>
+          <div id="bookingConfirm" class="alert mt-3 mb-0 d-none" style="background-color: #DFBFA0; border: 1px solid #7A3E26; color: #3D261B;">
+            Your coastal reservation request has been noted for the 2026 season.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Interactive Destination Filter Script -->
+  <script>
+    (function () {
+      const regionButtons = document.querySelectorAll('.filter-pill');
+      const experienceSelect = document.getElementById('experienceFilter');
+      const cards = document.querySelectorAll('.destination-item');
+      const countEl = document.getElementById('resultsCount');
+      const emptyState = document.getElementById('emptyFilterState');
+      const resetBtn = document.getElementById('resetFiltersBtn');
+
+      let activeRegion = 'all';
+      let activeExperience = 'all';
+
+      function applyFilters() {
+        let visibleCount = 0;
+        cards.forEach(function (card) {
+          const matchesRegion = activeRegion === 'all' || card.dataset.region === activeRegion;
+          const matchesExp = activeExperience === 'all' || card.dataset.experience === activeExperience;
+          if (matchesRegion && matchesExp) {
+            card.classList.remove('d-none');
+            visibleCount++;
+          } else {
+            card.classList.add('d-none');
+          }
+        });
+
+        countEl.textContent = visibleCount === 1 ? '1 Coastline' : visibleCount + ' Coastlines';
+        if (visibleCount === 0) {
+          emptyState.classList.remove('d-none');
+        } else {
+          emptyState.classList.add('d-none');
+        }
+      }
+
+      regionButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          regionButtons.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          activeRegion = btn.dataset.region;
+          applyFilters();
+        });
+      });
+
+      experienceSelect.addEventListener('change', function () {
+        activeExperience = experienceSelect.value;
+        applyFilters();
+      });
+
+      resetBtn.addEventListener('click', function () {
+        activeRegion = 'all';
+        activeExperience = 'all';
+        experienceSelect.value = 'all';
+        regionButtons.forEach(function (b) {
+          b.classList.toggle('is-active', b.dataset.region === 'all');
+        });
+        applyFilters();
+      });
+
+      window.selectDestination = function (name) {
+        const select = document.getElementById('coastlineSelect');
+        if (select) {
+          select.value = name;
+        }
+      };
+    })();
+  </script>
+
+
+</body></html>
